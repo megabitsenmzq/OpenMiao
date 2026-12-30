@@ -731,11 +731,11 @@ extension BluetoothManager: CBCentralManagerDelegate {
         didFailToConnect peripheral: CBPeripheral,
         error: Error?
     ) {
-        let message = error?.localizedDescription ?? "unknown reason"
+        let message = error?.localizedDescription ?? String(localized: "Unknown reason")
         MainActor.assumeIsolated {
             connectTimeoutTask?.cancel()
             connectTimeoutTask = nil
-            state = .error("connect failed: \(message)")
+            state = .error(String(localized: "Connection failed: \(message)"))
             resetConnection()
         }
     }
@@ -775,14 +775,14 @@ extension BluetoothManager: CBPeripheralDelegate {
             logStore.append("- services: \(uuidList.isEmpty ? "(none)" : uuidList)")
             switch category {
             case .unknown:
-                state = .error("FF00 service not found")
+                state = .error(String(localized: "FF00 service not found"))
                 central?.cancelPeripheralConnection(peripheral)
                 return
             case .classicPaperang:
                 break
             }
             guard let target else {
-                state = .error("FF00 service not found")
+                state = .error(String(localized: "FF00 service not found"))
                 central?.cancelPeripheralConnection(peripheral)
                 return
             }

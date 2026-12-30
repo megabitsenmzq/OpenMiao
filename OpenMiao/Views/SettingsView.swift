@@ -191,7 +191,7 @@ struct SettingsView: View {
                     let image = try P1FirmwareImage(validating: data)
                     pendingFirmware = (url.lastPathComponent, image)
                 } catch {
-                    firmwareErrorMessage = error.localizedDescription
+                    firmwareErrorMessage = localizedFirmwareError(error)
                 }
             case .failure(let error):
                 firmwareErrorMessage = error.localizedDescription
@@ -211,8 +211,11 @@ struct SettingsView: View {
             }
         } message: { pending in
             let crcHex = String(format: "%08X", pending.image.crc32)
-            let versionLine = pending.image.embeddedVersion.map { "\nVersion: v\($0)" } ?? ""
-            Text("\(pending.name)\nSize: \(pending.image.data.count) bytes\nCRC32: 0x\(crcHex)\(versionLine)\n\nDo not power off the printer during upload.")
+            if let version = pending.image.embeddedVersion {
+                Text("\(pending.name)\nSize: \(pending.image.data.count) bytes\nCRC32: 0x\(crcHex)\nVersion: v\(version)\n\nDo not power off the printer during upload.")
+            } else {
+                Text("\(pending.name)\nSize: \(pending.image.data.count) bytes\nCRC32: 0x\(crcHex)\n\nDo not power off the printer during upload.")
+            }
         }
         .alert(
             "Invalid Firmware",
@@ -232,6 +235,28 @@ struct SettingsView: View {
         HStack {
             ProgressView().controlSize(.small)
             Text("Loading…").foregroundStyle(.secondary)
+        }
+    }
+
+    private func localizedFirmwareError(_ error: Error) -> String {
+        guard let validationError = error as? P1FirmwareImage.ValidationError else {
+            return error.localizedDescription
+        }
+        switch validationError {
+        case .tooSmall(let count):
+            return String(localized: "Firmware file is too small (\(count) bytes).")
+        case .tooLarge(let count):
+            return String(localized: "Firmware file exceeds maximum P1 size (\(count) > \(P1FirmwareImage.maxLength) bytes).")
+        case .invalidMagic(let magic):
+            let actualHex = String(format: "%08X", magic)
+            let expectedHex = String(format: "%08X", P1FirmwareImage.expectedMagic)
+            return String(localized: "Invalid firmware magic (0x\(actualHex), expected 0x\(expectedHex)).")
+        case .lengthMismatch(let declared, let actual):
+            return String(localized: "Firmware length mismatch (header declares \(Int(declared)) bytes, file has \(actual) bytes).")
+        case .crcMismatch(let expected, let actual):
+            let expectedHex = String(format: "%08X", expected)
+            let actualHex = String(format: "%08X", actual)
+            return String(localized: "Firmware CRC32 mismatch (expected 0x\(expectedHex), computed 0x\(actualHex)).")
         }
     }
 }

@@ -1,24 +1,24 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "(empty)" : {
-      "comment" : "LogView placeholder when payload data is empty",
+    "%@\nSize: %lld bytes\nCRC32: 0x%@\n\nDo not power off the printer during upload." : {
       "extractionState" : "manual",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "（空）"
+            "value" : "%1$@\n大小：%2$lld 字节\nCRC32：0x%3$@\n\n上传期间请勿关闭打印机电源。"
           }
         }
       }
     },
-    "%@\nSize: %lld bytes\nCRC32: 0x%@%@\n\nDo not power off the printer during upload." : {
+    "%@\nSize: %lld bytes\nCRC32: 0x%@\nVersion: v%@\n\nDo not power off the printer during upload." : {
+      "extractionState" : "manual",
       "localizations" : {
-        "en" : {
+        "zh-Hans" : {
           "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@\nSize: %2$lld bytes\nCRC32: 0x%3$@%4$@\n\nDo not power off the printer during upload."
+            "state" : "translated",
+            "value" : "%1$@\n大小：%2$lld 字节\nCRC32：0x%3$@\n版本：v%4$@\n\n上传期间请勿关闭打印机电源。"
           }
         }
       }
@@ -31,6 +31,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 分钟"
+          }
+        }
+      }
+    },
+    "(empty)" : {
+      "comment" : "LogView placeholder when payload data is empty",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（空）"
           }
         }
       }
@@ -184,6 +196,28 @@
         }
       }
     },
+    "Connection failed: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "连接失败：%@"
+          }
+        }
+      }
+    },
+    "Connection lost during upload. Power-cycle printer before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传过程中蓝牙连接断开。请重启打印机后再试。"
+          }
+        }
+      }
+    },
     "Contrast" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -235,6 +269,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "调试"
+          }
+        }
+      }
+    },
+    "Device rejected frame %lld/%lld (err=%lld). Power-cycle printer before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打印机拒绝了第 %1$lld/%2$lld 帧（错误码 %3$lld）。请重启打印机后再试。"
           }
         }
       }
@@ -319,6 +364,17 @@
         }
       }
     },
+    "FF00 service not found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未找到 FF00 服务"
+          }
+        }
+      }
+    },
     "Feed paper %lld mm" : {
       "comment" : "SettingsView manual-feed button label",
       "extractionState" : "manual",
@@ -339,6 +395,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "固件"
+          }
+        }
+      }
+    },
+    "Firmware CRC32 mismatch (expected 0x%@, computed 0x%@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件 CRC32 校验失败（预期 0x%1$@，实际计算 0x%2$@）。"
+          }
+        }
+      }
+    },
+    "Firmware file exceeds maximum P1 size (%lld > %lld bytes)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件文件超过 P1 最大允许大小（%1$lld > %2$lld 字节）。"
+          }
+        }
+      }
+    },
+    "Firmware file is too small (%lld bytes)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件文件过小（%lld 字节）。"
+          }
+        }
+      }
+    },
+    "Firmware length mismatch (header declares %lld bytes, file has %lld bytes)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "固件长度不匹配（头部声明 %1$lld 字节，实际文件 %2$lld 字节）。"
           }
         }
       }
@@ -398,6 +498,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无效固件"
+          }
+        }
+      }
+    },
+    "Invalid firmware magic (0x%@, expected 0x%@)." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无效的固件魔数（0x%1$@，预期 0x%2$@）。"
           }
         }
       }
@@ -717,18 +828,6 @@
         }
       }
     },
-    "Printing (preparing)" : {
-      "comment" : "Cancel button label while printing, before frame count is known",
-      "extractionState" : "manual",
-      "localizations" : {
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "正在打印（准备中）"
-          }
-        }
-      }
-    },
     "Printing %@" : {
       "comment" : "Cancel button label while printing; the placeholder is a localized percent string",
       "extractionState" : "manual",
@@ -737,6 +836,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在打印 %@"
+          }
+        }
+      }
+    },
+    "Printing (preparing)" : {
+      "comment" : "Cancel button label while printing, before frame count is known",
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在打印（准备中）"
           }
         }
       }
@@ -922,6 +1033,17 @@
         }
       }
     },
+    "Unknown reason" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知原因"
+          }
+        }
+      }
+    },
     "Unsupported" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -953,6 +1075,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "上传完成，打印机正在重启以应用固件…"
+          }
+        }
+      }
+    },
+    "Upload interrupted at frame %lld/%lld. Power-cycle printer before retrying." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上传在第 %1$lld/%2$lld 帧中断。请重启打印机后再试。"
           }
         }
       }

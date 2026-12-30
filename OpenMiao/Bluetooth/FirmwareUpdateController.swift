@@ -20,7 +20,7 @@ final class FirmwareUpdateController {
         case idle
         case uploading(sent: Int, total: Int)
         case rebooting
-        case failed(String)
+        case failed(LocalizedStringResource)
     }
 
     static let frameAckTimeoutSeconds: Double = 10.0
@@ -97,7 +97,7 @@ final class FirmwareUpdateController {
                 }
                 guard ackStatus == 0 else {
                     logStore.append("- firmware OTA rejected at frame \(index + 1)/\(frames.count) (err=\(ackStatus))")
-                    self.state = .failed("Device rejected frame \(index + 1)/\(frames.count) (err=\(ackStatus)). Power-cycle printer before retrying.")
+                    self.state = .failed("Device rejected frame \(index + 1)/\(frames.count) (err=\(Int(ackStatus))). Power-cycle printer before retrying.")
                     return
                 }
 
